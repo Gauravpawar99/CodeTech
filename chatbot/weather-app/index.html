@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Now • Open-Meteo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">☁️</div>
+        <div>
+          <h1 class="brand__title">Weather Now</h1>
+          <p class="brand__subtitle"></p>
+        </div>
+      </div>
+
+      <button id="btnLocation" class="btn btn--ghost" type="button" title="Use my current location">
+        Use my location
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="searchForm" class="search" autocomplete="off">
+        <label class="sr-only" for="cityInput">City</label>
+        <input
+          id="cityInput"
+          class="search__input"
+          type="text"
+          placeholder="Enter city"
+          required
+        />
+        <button class="btn btn--primary" type="submit">Search</button>
+
+        <div class="search__right">
+          <label class="toggle" title="Toggle temperature unit">
+            <span>°C</span>
+            <input id="unitToggle" type="checkbox" />
+            <span class="toggle__slider" aria-hidden="true"></span>
+            <span>°F</span>
+          </label>
+        </div>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="card__title">Current Weather</h2>
+        <div id="current" class="current empty">
+          <p class="muted">Search a city or use your location to see weather.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card__title">Next 7 Days</h2>
+        <div id="forecast" class="forecast empty">
+          <p class="muted">Forecast will appear here after you search.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">Recent Searches</h2>
+      <div id="recent" class="recent empty">
+        <p class="muted">Your recent searches will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>
+        Data from Open-Meteo • Geocoding by Open-Meteo
+      </p>
+      <p class="muted">
+        Tip: Try “Pune”, “Delhi”, “Nagpur”, “London”, “New York”
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
