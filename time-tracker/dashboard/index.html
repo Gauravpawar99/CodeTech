@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Productivity Dashboard</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+      background: #4f46e5;
+      color: white;
+      margin: 0;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card h2 {
+      margin: 0;
+      color: #4f46e5;
+    }
+
+    .charts {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .chart-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 48%;
+    }
+
+    @media (max-width: 900px) {
+      .cards, .charts {
+        flex-direction: column;
+      }
+      .chart-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>📊 Weekly Productivity Dashboard</h1>
+
+<div class="container">
+
+  <!-- Summary Cards -->
+  <div class="cards">
+    <div class="card">
+      <h2 id="totalTime">0</h2>
+      <p>Total Time (seconds)</p>
+    </div>
+    <div class="card">
+      <h2 id="productiveTime">0</h2>
+      <p>Productive Time</p>
+    </div>
+    <div class="card">
+      <h2 id="unproductiveTime">0</h2>
+      <p>Unproductive Time</p>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts">
+    <div class="chart-box">
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  fetch("http://localhost:3000/analytics")
+    .then(res => res.json())
+    .then(data => {
+      let totalTime = 0;
+      let productiveTime = 0;
+      let unproductiveTime = 0;
+
+      const siteTime = {};
+
+      data.forEach(item => {
+        totalTime += item.timeSpent;
+
+        if (item.category === "Productive") {
+          productiveTime += item.timeSpent;
+        } else {
+          unproductiveTime += item.timeSpent;
+        }
+
+        siteTime[item.website] = (siteTime[item.website] || 0) + item.timeSpent;
+      });
+
+      document.getElementById("totalTime").textContent = totalTime;
+      document.getElementById("productiveTime").textContent = productiveTime;
+      document.getElementById("unproductiveTime").textContent = unproductiveTime;
+
+      // Bar Chart - Time per Website
+      new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: {
+          labels: Object.keys(siteTime),
+          datasets: [{
+            label: "Time Spent (seconds)",
+            data: Object.values(siteTime),
+            backgroundColor: "#4f46e5"
+          }]
+        }
+      });
+
+      // Pie Chart - Productivity Split
+      new Chart(document.getElementById("pieChart"), {
+        type: "pie",
+        data: {
+          labels: ["Productive", "Unproductive"],
+          datasets: [{
+            data: [productiveTime, unproductiveTime],
+            backgroundColor: ["#22c55e", "#ef4444"]
+          }]
+        }
+      });
+    });
+</script>
+
+</body>
+</html>
